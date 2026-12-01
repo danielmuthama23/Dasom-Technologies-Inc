@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: dasom-technologies
+    runtime: node
+    plan: starter
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: dasom-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: true
+      - key: SEED_DEMO
+        value: false
+      - key: DEMO_PAYMENTS
+        value: false
+      - key: DB_PATH
+        value: /var/data/dasom.db
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: CURRENCY
+        value: KES
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        generateValue: true

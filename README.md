@@ -91,4 +91,3 @@ test/     API tests
 data/     Your database (created on first run)
 uploads/  Product pictures
 ```
-# Dasom-Technologies-Inc
